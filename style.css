@@ -1,0 +1,462 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY */
+body {
+  font-family: 'Barlow', sans-serif;
+  background: #000;
+  color: #fff;
+}
+
+/* HEADINGS */
+h1, h2 {
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+}
+
+/* Navbar stays compact */
+.navbar {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  padding: 10px 20px 10px 0; /* top right bottom left */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #000;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  height: 70px; /* fixed height */
+  font-family: 'Barlow', sans-serif; /* apply Barlow font to navbar text */
+}
+
+/* Logo container */
+.logo {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  margin-left: 20px; /* closer to left corner */
+}
+
+/* Logo image */
+.logo img {
+  height: 70px;       /* fills navbar height */
+  width: auto;        /* keep aspect ratio */
+  max-width: 220px;   /* visually bigger */
+  transition: transform 0.3s ease;
+}
+
+/* Hover effect for logo */
+.logo img:hover {
+  transform: scale(1.1);
+}
+
+/* Mobile menu toggle */
+.menu-toggle {
+  display: none;
+  color: #FFD700;
+  font-size: 26px;
+}
+
+/* Mobile view */
+@media(max-width:768px){
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    right: 20px;
+    top: 70px;
+    background: #000;
+    padding: 20px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: #aaa;
+  text-decoration: none;
+  font-family: 'Barlow';
+  letter-spacing: 2px;
+  font-size: 0.9rem;
+}
+
+.nav-links a:hover,
+.nav-links .active {
+  color: #FFD700;
+}
+
+.menu-toggle {
+  display: none;
+  color: #FFD700;
+  font-size: 26px;
+}
+
+.book-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 36px;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: #000;                        /* black text */
+  background-color: #FFD700;          /* yellow button */
+  border: none;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* circular hover background centered on button */
+.bg-circle {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  transition: all 0.5s ease-out;
+  z-index: 1;
+  background: linear-gradient(45deg, #E6B800, #CC9900); /* darker gold gradient */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* centers the circle */
+}
+
+.book-btn:hover .bg-circle {
+  width: 400px;
+  height: 400px;
+}
+
+/* top-left & top-right SVG overlays */
+.overlay-top-left,
+.overlay-top-right {
+  position: absolute;
+  z-index: 2;
+}
+
+.overlay-top-left {
+  top: 0;
+  left: -10px;
+  height: 100%;
+}
+
+.overlay-top-right {
+  top: 0;
+  right: -10px;
+  height: 100%;
+}
+
+/* subtle gradient overlay for shine effect */
+.overlay-gradient {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 100%);
+  opacity: 0.3;
+  z-index: 3;
+}
+
+/* button text above all layers */
+.btn-text {
+  position: relative;
+  z-index: 4;
+}
+
+/* Book Now button in navbar */
+.nav-links .btn-book {
+  background: #FFD700;        /* yellow background */
+  color: #000;                /* black text */
+  padding: 8px 20px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-family: 'Oswald', sans-serif; /* Oswald font */
+  font-weight: 500;
+  letter-spacing: normal;
+  transition: all 0.3s ease;
+}
+
+.nav-links .btn-book:hover {
+  background: #fff;           /* optional hover effect */
+  color: #000;
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-video {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.75);
+}
+
+.hero-content {
+  position: relative;
+  text-align: center;
+  max-width: 900px;
+}
+
+.hero-tag {
+  color: #FFD700;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: 5.5rem;
+  line-height: 1.1;
+}
+
+.hero h1 span {
+  color: #FFD700;
+}
+
+.hero-desc {
+  margin-top: 20px;
+  color: #ccc;
+}
+
+/* BUTTONS */
+.hero-buttons {
+  margin-top: 30px;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.btn-primary {
+  background: #FFD700;
+  color: #000;
+  padding: 14px 32px;
+  text-decoration: none;
+  font-family: 'Oswald';
+  letter-spacing: 1px;
+}
+
+.btn-outline {
+  border: 2px solid #FFD700;
+  color: #FFD700;
+  padding: 14px 32px;
+  text-decoration: none;
+  font-family: 'Oswald';
+}
+
+.btn-outline:hover {
+  background: #FFD700;
+  color: #000;
+}
+
+/* SERVICES SECTION */
+.services-section {
+  background: #000;
+  padding: 100px 60px;
+  text-align: center;
+}
+
+/* Tag */
+.section-tag {
+  color: #FFD700;
+  letter-spacing: 4px;
+  font-size: 0.9rem;
+  margin-bottom: 15px;
+}
+
+/* Title */
+.section-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 4rem;
+  margin-bottom: 60px;
+}
+
+/* Grid */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+/* Card */
+.service-card {
+  background: #0a0a0a;
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 40px 25px;
+  border-radius: 10px;
+  text-align: left;
+  transition: 0.3s ease;
+}
+
+.service-card:hover {
+  border-color: #FFD700;
+  transform: translateY(-5px);
+}
+
+/* Icon */
+.icon-box {
+  width: 60px;
+  height: 60px;
+  background: rgba(255,215,0,0.1);
+  color: #FFD700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+/* Heading */
+.service-card h3 {
+  font-family: 'Oswald', sans-serif;
+  margin-bottom: 10px;
+}
+
+/* Text */
+.service-card p {
+  color: #aaa;
+  font-size: 0.95rem;
+}
+
+/* Button */
+.services-btn {
+  margin-top: 60px;
+}
+
+.view-btn {
+  display: inline-block;
+  padding: 14px 40px;
+  border: 2px solid #FFD700;
+  color: #FFD700;
+  text-decoration: none;
+  font-family: 'Oswald', sans-serif;
+  letter-spacing: 1px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.view-btn:hover {
+  background: #FFD700;
+  color: #000;
+}
+
+/* CTA SECTION */
+.cta-section {
+  background: #0a0a0a;
+  text-align: center;
+  padding: 100px 20px;
+}
+
+/* Heading */
+.cta-section h2 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 3.5rem;
+  color: #ddd;
+  letter-spacing: 2px;
+}
+
+/* Highlight text */
+.cta-section h2 span {
+  color: #FFD700;
+}
+
+/* Paragraph */
+.cta-section p {
+  margin-top: 20px;
+  color: #aaa;
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+
+/* Button */
+.cta-btn {
+  display: inline-block;
+  margin-top: 40px;
+  background: #FFD700;
+  color: #000;
+  padding: 16px 40px;
+  text-decoration: none;
+  font-family: 'Oswald', sans-serif;
+  letter-spacing: 1px;
+  border-radius: 8px;
+  transition: 0.3s ease;
+}
+
+.cta-btn:hover {
+  background: #e6c200; /* darker gold */
+  transform: translateY(-2px);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+  padding-top: 70px;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #000;
+  border-top: 1px solid #FFD700;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    right: 20px;
+    top: 70px;
+    background: #000;
+    padding: 20px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+}

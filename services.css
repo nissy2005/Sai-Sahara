@@ -1,0 +1,282 @@
+/* ================== RESET ================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ================== BODY ================== */
+body {
+  font-family: 'Barlow', sans-serif;
+  background: #000;
+  color: #fff;
+  padding-top: 70px;
+  overflow-x: hidden;
+}
+
+/* ================== NAVBAR ================== */
+.navbar {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #000;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  height: 70px;
+  font-family: 'Barlow', sans-serif;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  margin-left: 0;
+}
+
+.logo img {
+  height: 70px;
+  width: auto;
+  max-width: 220px;
+  transition: transform 0.3s ease;
+}
+
+.logo img:hover {
+  transform: scale(1.1);
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: #aaa;
+  text-decoration: none;
+  font-family: 'Barlow', sans-serif;
+  letter-spacing: 1px; /* reduced gap to match homepage */
+  font-size: 0.9rem;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links .active {
+  color: #FFD700;
+}
+
+.nav-links .btn-book {
+  background: #FFD700;
+  color: #000;
+  padding: 8px 20px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.nav-links .btn-book:hover {
+  background: #fff;
+  color: #000;
+}
+
+.menu-toggle {
+  display: none;
+  color: #FFD700;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* ================== SERVICES HERO ================== */
+.services-section {
+  background: #1a1a1a; /* very light grey behind content */
+  padding: 100px 60px;
+  text-align: center;
+  border-radius: 10px;
+  transition: 0.3s;
+  text-align: center;
+}
+
+.services-section .section-tag {
+  color: #FFD700;
+  letter-spacing: 4px;
+  font-size: 0.9rem;
+  margin-bottom: 15px;
+}
+
+.services-section .section-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 4rem;
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+.services-section .section-desc {
+  color: #aaa;
+  font-size: 1rem;
+  margin-bottom: 40px; /* space before list/grid */
+}
+
+/* ================== SERVICES GRID ================== */
+.services-page {
+  padding: 60px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+/* ================== SERVICE CARDS ================== */
+.service-card {
+  background: #0a0a0a;
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 30px;
+  border-radius: 10px;
+  transition: 0.3s;
+  text-align: left;
+}
+
+.service-card:hover {
+  border-color: #FFD700;
+  transform: translateY(-5px);
+}
+
+.icon-box {
+  width: 55px;
+  height: 55px;
+  background: rgba(255,215,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.icon-box svg {
+  width: 26px;
+  height: 26px;
+  stroke: #FFD700;
+}
+
+.service-card h3 {
+  font-family: 'Oswald';
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.service-card p {
+  color: #aaa;
+  margin-bottom: 20px; /* space before dotted list */
+}
+
+.service-card ul {
+  padding-left: 20px;
+  margin-top: 10px;
+  margin-bottom: 0;
+  list-style-type: disc;
+  list-style-position: outside;
+}
+
+.service-card li {
+  color: #ccc;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  text-align: left; /* ensure text stays left */
+}
+
+.service-card li::marker {
+  color: #FFD700; /* yellow dots */
+}
+
+.service-price {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;        /* bold */
+  font-size: 1.3rem;       /* slightly bigger */
+  color: #FFD700 !important; /* use !important to enforce yellow */
+  margin-top: 20px;        /* space from bullets */
+  text-align: left;        /* left-aligned */
+}
+
+/* ================== CTA ================== */
+.cta-section {
+  text-align: center;
+  padding: 100px 20px;
+  background: #0a0a0a;
+}
+
+.cta-section h2 {
+  font-family: 'Oswald';
+  font-size: 3rem;
+  color: #fff;
+}
+
+.cta-section span {
+  color: #FFD700;
+}
+
+.cta-section p {
+  color: #aaa;
+  margin-top: 15px;
+}
+
+.cta-btn {
+  display: inline-block;
+  margin-top: 30px;
+  background: #FFD700;
+  color: #000;
+  padding: 14px 35px;
+  text-decoration: none;
+  font-family: 'Oswald';
+  border-radius: 6px;
+  transition: 0.3s ease;
+}
+
+.cta-btn:hover {
+  background: #e6c200;
+  transform: translateY(-2px);
+}
+
+/* ================== FOOTER ================== */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #000;
+  border-top: 1px solid #FFD700;
+}
+
+
+/* ================== MOBILE ================== */
+@media(max-width: 900px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    background: #000;
+    padding: 20px;
+    border-radius: 8px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
